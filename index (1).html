@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enayat Arora | Personal Resume</title>
+  <!-- Google Fonts: Playfair Display (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =========================================================
+       CSS Variables: Berry & Blush Editorial Color Palette
+       ========================================================= */
+    :root {
+      --berry-dark: #7a1240;
+      --berry-main: #a31d55;
+      --berry-bright: #d81b60;
+      --rose-soft: #fce8f0;
+      --blush-bg: #fff8fa;
+      --surface: #ffffff;
+      --ink: #1f242d;
+      --muted: #525d6c;
+      --border: #f1d8e2;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --sidebar-width: 270px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 14px rgba(122, 18, 64, 0.06);
+      --shadow-md: 0 12px 28px rgba(122, 18, 64, 0.12);
+    }
+
+    /* =========================================================
+       Element Selectors & Base Reset
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--blush-bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      color: var(--berry-dark);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s ease;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* =========================================================
+       ID Selector: Fixed Left Sidebar Navigation
+       ========================================================= */
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(175deg, var(--berry-main) 0%, var(--berry-dark) 100%);
+      color: #ffffff;
+      padding: 40px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1000;
+      box-shadow: 4px 0 24px rgba(122, 18, 64, 0.16);
+    }
+
+    .sidebar-top {
+      margin-bottom: 24px;
+    }
+
+    .monogram-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: var(--berry-main);
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .monogram-circle:hover {
+      transform: scale(1.05);
+    }
+
+    .sidebar-name {
+      color: #ffffff;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-role {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 12px;
+    }
+
+    .sidebar-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffe4ee;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-left-color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    .sidebar-footer {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.72);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 16px;
+    }
+
+    /* =========================================================
+       ID Selector: Main Content Area
+       ========================================================= */
+    #content {
+      margin-left: var(--sidebar-width);
+      padding: 56px 64px 40px;
+      max-width: 1120px;
+    }
+
+    .section-block {
+      margin-bottom: 60px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--berry-bright);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       Hero Section
+       ========================================================= */
+    .hero-section {
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow-tag {
+      display: inline-block;
+      background-color: var(--rose-soft);
+      color: var(--berry-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    #hero h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: var(--berry-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero-intro {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+
+    .hero-intro strong {
+      color: var(--ink);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background-color: var(--berry-main);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(163, 29, 85, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--berry-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--berry-main);
+      color: var(--berry-main);
+      background-color: var(--surface);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--rose-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: var(--berry-dark);
+    }
+
+    .btn-light:hover {
+      background-color: var(--rose-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+    }
+
+    .btn-ghost-light:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* =========================================================
+       3-Column Academic Highlight Cards (CSS Grid)
+       ========================================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--berry-bright);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-kicker {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--berry-bright);
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       About Panel & Quote Callout
+       ========================================================= */
+    .about-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--berry-main);
+      border-radius: var(--radius-md);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-panel p {
+      max-width: 68ch;
+      color: var(--ink);
+    }
+
+    .about-panel p + p {
+      margin-top: 14px;
+    }
+
+    .about-quote {
+      margin-top: 22px;
+      padding: 14px 18px;
+      background-color: var(--rose-soft);
+      border-radius: 10px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--berry-dark);
+    }
+
+    /* =========================================================
+       Resume Section: Timeline (Relative + Absolute Markers)
+       ========================================================= */
+    .subsection + .subsection {
+      margin-top: 34px;
+    }
+
+    .subsection-title {
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-left: 3px solid var(--border);
+      padding-left: 26px;
+      margin-left: 8px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 26px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--berry-bright);
+      border: 3px solid var(--blush-bg);
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h4 {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .org-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--berry-main);
+      margin-top: 2px;
+    }
+
+    .badge-year {
+      background-color: var(--rose-soft);
+      color: var(--berry-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .timeline-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       2-Column Grids (Leadership Cards & Skills)
+       ========================================================= */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card,
+    .skill-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--berry-bright);
+      background-color: var(--rose-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .skill-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background-color: var(--rose-soft);
+      color: var(--berry-dark);
+      border: 1px solid #f5c6d8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       Contact Banner & Footer
+       ========================================================= */
+    .contact-card {
+      background: linear-gradient(135deg, var(--berry-main) 0%, var(--berry-dark) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 38px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffd1e2;
+      margin-bottom: 6px;
+    }
+
+    .contact-card h2 {
+      color: #ffffff;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 470px;
+      font-size: 0.95rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .back-top-link {
+      color: var(--berry-main);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* =========================================================
+       Responsive Design (Tablet & Mobile)
+       ========================================================= */
+    @media (max-width: 900px) {
+      #sidebar {
+        position: sticky;
+        width: 100%;
+        height: auto;
+        padding: 18px 20px;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .sidebar-top {
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .monogram-circle {
+        width: 44px;
+        height: 44px;
+        font-size: 1.05rem;
+        margin-bottom: 0;
+      }
+
+      .sidebar-name {
+        font-size: 1.15rem;
+        margin-bottom: 0;
+      }
+
+      .sidebar-role,
+      .sidebar-pill,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .nav-link {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        border-left: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        transform: none;
+      }
+
+      #content {
+        margin-left: 0;
+        padding: 36px 22px 32px;
+      }
+
+      #hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .cards-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-top {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Fixed Left Sidebar Navigation (Becomes Sticky Top Bar on Mobile) -->
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <a href="#top" class="monogram-circle" aria-label="Enayat Arora Home">EA</a>
+      <h2 class="sidebar-name">Enayat Arora</h2>
+      <p class="sidebar-role">BBA Student, Bengaluru</p>
+      <span class="sidebar-pill">Cultural Head &bull; Kathak Artist</span>
+    </div>
+
+    <nav aria-label="Main Navigation">
+      <ul class="sidebar-nav">
+        <li><a href="#hero" class="nav-link active">About</a></li>
+        <li><a href="#highlights" class="nav-link">Education</a></li>
+        <li><a href="#resume" class="nav-link">Resume</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Made with HTML5 &amp; CSS3</p>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main id="content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <span class="eyebrow-tag">Portfolio &amp; Resume</span>
+      <h1>Hello, I&rsquo;m Enayat.</h1>
+      <p class="hero-intro">
+        I am a <strong>BBA student in Bengaluru</strong> pursuing dual undergraduate
+        studies at <strong>IIM Bangalore</strong> and <strong>UNSW Bengaluru</strong>,
+        a national-level Kathak dancer, and the <strong>Cultural Head</strong> at UNSW Bengaluru.
+      </p>
+      <div class="hero-buttons">
+        <a href="#resume" class="btn btn-primary">View my resume</a>
+        <a href="#contact" class="btn btn-outline">Contact me</a>
+      </div>
+    </section>
+
+    <!-- 3-Column Highlight Cards -->
+    <section id="highlights" class="section-block">
+      <div class="cards-grid">
+        <article class="info-card">
+          <span class="card-kicker">Studying</span>
+          <h3>BBA in Digital Business &amp; Entrepreneurship</h3>
+          <p class="card-sub">IIM Bangalore</p>
+        </article>
+
+        <article class="info-card">
+          <span class="card-kicker">Also studying</span>
+          <h3>Bachelor of Business Administration</h3>
+          <p class="card-sub">UNSW Bengaluru</p>
+        </article>
+
+        <article class="info-card">
+          <span class="card-kicker">School</span>
+          <h3>Wisdom World School</h3>
+          <p class="card-sub">Kurukshetra, Haryana</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section-block">
+      <div class="section-header">
+        <span class="section-kicker">Introduction</span>
+        <h2>About me</h2>
+      </div>
+
+      <div class="about-panel">
+        <p>
+          I am studying for a BBA at both <strong>IIM Bangalore</strong> and
+          <strong>UNSW Bengaluru</strong>. I completed my schooling at
+          <strong>Wisdom World School in Kurukshetra</strong> before moving to
+          Bengaluru for my undergraduate studies.
+        </p>
+        <p>
+          Dance is a big part of who I am: I am a trained <strong>Kathak dancer</strong>
+          and have performed at the national level. At university, I serve as
+          <strong>Cultural Head</strong>, where I lead student cultural programming
+          and bring that passion for the arts into campus life.
+        </p>
+        <blockquote class="about-quote">
+          Blending structured business learning with creative discipline, stage leadership,
+          and clean digital design.
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Resume Section (Education Timeline + Leadership & Arts Cards) -->
+    <section id="resume" class="section-block">
+      <div class="section-header">
+        <span class="section-kicker">Experience &amp; Background</span>
+        <h2>Resume</h2>
+      </div>
+
+      <!-- Education Timeline -->
+      <div class="subsection">
+        <h3 class="subsection-title">Academic Timeline</h3>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div>
+                <h4>BBA in Digital Business &amp; Entrepreneurship (BBA DBE)</h4>
+                <p class="org-name">Indian Institute of Management Bangalore (IIMB)</p>
+              </div>
+              <span class="badge-year">2026 &ndash; Present</span>
+            </div>
+            <p class="timeline-desc">
+              Coursework covering Website Development (HTML5 &amp; CSS3), Digital Business
+              Foundations, Entrepreneurship, and Business Communication.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div>
+                <h4>Bachelor of Business Administration (BBA)</h4>
+                <p class="org-name">UNSW Bengaluru</p>
+              </div>
+              <span class="badge-year">2026 &ndash; Present</span>
+            </div>
+            <p class="timeline-desc">
+              Building core management, economics, and organizational skills while actively
+              leading campus cultural initiatives.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div>
+                <h4>Schooling (Primary through Senior Secondary)</h4>
+                <p class="org-name">Wisdom World School, Kurukshetra</p>
+              </div>
+              <span class="badge-year">Completed</span>
+            </div>
+            <p class="timeline-desc">
+              Completed entire school education with strong academic engagement alongside
+              performing arts and co-curricular leadership.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Leadership & Performing Arts Feature Cards -->
+      <div class="subsection">
+        <h3 class="subsection-title">Leadership &amp; Achievements</h3>
+        <div class="two-col-grid">
+          <article class="feature-card">
+            <span class="feature-badge">Campus Leadership</span>
+            <h4>Cultural Head &mdash; UNSW Bengaluru</h4>
+            <p>
+              Lead cultural events, coordinate student performers, and curate inclusive
+              artistic showcases across campus to build a vibrant student community.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-badge">Performing Arts</span>
+            <h4>National-Level Kathak Dancer</h4>
+            <p>
+              Trained classical Kathak artist with national-level stage performances,
+              reflecting years of discipline, storytelling, and creative expression.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-block">
+      <div class="section-header">
+        <span class="section-kicker">Core Strengths</span>
+        <h2>Skills &amp; Interests</h2>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="skill-box">
+          <h3>Digital &amp; Academic</h3>
+          <div class="tag-list">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Flexbox &amp; Grid</span>
+            <span class="skill-tag">Responsive Design</span>
+            <span class="skill-tag">GitHub Pages</span>
+            <span class="skill-tag">Digital Business</span>
+            <span class="skill-tag">Presentation Design</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Leadership &amp; Arts</h3>
+          <div class="tag-list">
+            <span class="skill-tag">Event Management</span>
+            <span class="skill-tag">Cultural Programming</span>
+            <span class="skill-tag">Team Coordination</span>
+            <span class="skill-tag">Public Speaking</span>
+            <span class="skill-tag">Classical Kathak</span>
+            <span class="skill-tag">Creative Direction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-block">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <span class="contact-kicker">Get in Touch</span>
+          <h2>Let&rsquo;s connect</h2>
+          <p>
+            Open to academic collaborations, cultural initiatives, creative projects,
+            and student opportunities in Bengaluru.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a
+            href="https://github.com/enayat18"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-light"
+          >
+            GitHub Profile
+          </a>
+          <a href="#top" class="btn btn-ghost-light">Back to top &uarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>&copy; 2026 Enayat Arora</p>
+      <a href="#top" class="back-top-link">Back to top &uarr;</a>
+    </footer>
+  </main>
+</body>
+</html>
